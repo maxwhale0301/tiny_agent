@@ -19,6 +19,8 @@ def main() -> None:
 
         result = agent.run(user_input)
         print("\nAgent:")
+        print(f"摘要: {result.summary}")
+        print()
         print(result.final_answer.content)
         print("\nTrace:")
         print(result.trace)

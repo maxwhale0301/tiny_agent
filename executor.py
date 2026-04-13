@@ -13,4 +13,4 @@ class ActionExecutor:
     def execute(self, action: ToolCall) -> ToolResult:
         """执行工具调用并返回 observation。"""
 
-        return self.tool_registry.run(action.name, action.input_text)
+        return self.tool_registry.run(action.name, action.arguments)

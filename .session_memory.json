@@ -1,0 +1,206 @@
+{
+  "turns": [
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "abc + 1 等于多少",
+      "assistant_output": "这次工具调用失败了。\n- 失败工具: calculator\n- 错误信息: ValueError: calculator 需要至少两个数字，才能体现一次有效计算\n建议你检查输入格式，或给 planner 增加更严格的参数提取逻辑。",
+      "summary": "状态=tool_error，工具=calculator"
+    },
+    {
+      "user_input": "2 * (3 + 4) 等于多少",
+      "assistant_output": "14",
+      "summary": "状态=completed_with_tool，工具=calculator"
+    },
+    {
+      "user_input": "介绍一下这个示例",
+      "assistant_output": "这是一个教学型 ReAct agent。它的基本循环是感知输入 -> 形成 thought -> 选择 action -> 执行工具 -> 读取 observation -> 输出 final answer。\n当前可用工具:\n- calculator: 计算数学表达式，例如 2 * (3 + 4)；适用场景：用户提出可解析的数学表达式时；参数：expression:string；示例：2 * (3 + 4), 18 / 3 + 2\n- knowledge: 解释 agent、ReAct、tool、memory 等基础概念；适用场景：用户询问 agent 原理、核心概念或架构术语时；参数：question:string；示例：什么是 ReAct, agent 为什么需要 memory\n- reflect: 总结如何创建自己的 agent；适用场景：用户询问如何设计、搭建或扩展自己的 agent 时；参数：goal:string；示例：我应该如何创建自己的 agent, 怎么搭建一个问答 agent\n- tooling: 解释怎样为 agent 设计好用的工具；适用场景：用户追问工具设计、接口约束或能力边界时；参数：topic:string；示例：agent 的工具怎么设计, tool 接口应该怎么定义\n基于当前输入，planner 推荐优先考虑的工具: 无明显匹配工具。",
+      "summary": "状态=completed_directly，未调用工具"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "先解释什么是 react agent，再告诉我如何创建自己的 agent",
+      "assistant_output": "我按计划完成了多个步骤，结果如下：\n1. knowledge: ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。\n2. reflect: 设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。\n这些结果共同组成了本次任务的最终回答。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "我应该如何创建自己的 agent",
+      "assistant_output": "设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "agent 的工具怎么设计",
+      "assistant_output": "设计工具时要先定义输入、输出、失败语义和适用场景。一个好工具应该单一职责、结果稳定、异常可解释，这样 planner 才能可靠决定何时调用它。",
+      "summary": "状态=completed_with_tool，工具=tooling"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "abc + 1 等于多少",
+      "assistant_output": "这次工具调用失败了。\n- 失败工具: calculator\n- 错误信息: ValueError: calculator 需要至少两个数字，才能体现一次有效计算\n建议你检查输入格式，或给 planner 增加更严格的参数提取逻辑。",
+      "summary": "状态=tool_error，工具=calculator"
+    },
+    {
+      "user_input": "2 * (3 + 4) 等于多少",
+      "assistant_output": "14",
+      "summary": "状态=completed_with_tool，工具=calculator"
+    },
+    {
+      "user_input": "介绍一下这个示例",
+      "assistant_output": "这是一个教学型 ReAct agent。它的基本循环是感知输入 -> 形成 thought -> 选择 action -> 执行工具 -> 读取 observation -> 输出 final answer。\n当前可用工具:\n- calculator: 计算数学表达式，例如 2 * (3 + 4)；适用场景：用户提出可解析的数学表达式时；参数：expression:string；示例：2 * (3 + 4), 18 / 3 + 2\n- knowledge: 解释 agent、ReAct、tool、memory 等基础概念；适用场景：用户询问 agent 原理、核心概念或架构术语时；参数：question:string；示例：什么是 ReAct, agent 为什么需要 memory\n- reflect: 总结如何创建自己的 agent；适用场景：用户询问如何设计、搭建或扩展自己的 agent 时；参数：goal:string；示例：我应该如何创建自己的 agent, 怎么搭建一个问答 agent\n- tooling: 解释怎样为 agent 设计好用的工具；适用场景：用户追问工具设计、接口约束或能力边界时；参数：topic:string；示例：agent 的工具怎么设计, tool 接口应该怎么定义\n基于当前输入，planner 推荐优先考虑的工具: 无明显匹配工具。",
+      "summary": "状态=completed_directly，未调用工具"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "先解释什么是 react agent，再告诉我如何创建自己的 agent",
+      "assistant_output": "我按计划完成了多个步骤，结果如下：\n1. knowledge: ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。\n2. reflect: 设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。\n这些结果共同组成了本次任务的最终回答。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "我应该如何创建自己的 agent",
+      "assistant_output": "设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "agent 的工具怎么设计",
+      "assistant_output": "设计工具时要先定义输入、输出、失败语义和适用场景。一个好工具应该单一职责、结果稳定、异常可解释，这样 planner 才能可靠决定何时调用它。",
+      "summary": "状态=completed_with_tool，工具=tooling"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "abc + 1 等于多少",
+      "assistant_output": "这次工具调用失败了。\n- 失败工具: calculator\n- 错误信息: ValueError: calculator 需要至少两个数字，才能体现一次有效计算\n建议你检查输入格式，或给 planner 增加更严格的参数提取逻辑。",
+      "summary": "状态=tool_error，工具=calculator"
+    },
+    {
+      "user_input": "2 * (3 + 4) 等于多少",
+      "assistant_output": "14",
+      "summary": "状态=completed_with_tool，工具=calculator"
+    },
+    {
+      "user_input": "介绍一下这个示例",
+      "assistant_output": "这是一个教学型 ReAct agent。它的基本循环是感知输入 -> 形成 thought -> 选择 action -> 执行工具 -> 读取 observation -> 输出 final answer。\n当前可用工具:\n- calculator: 计算数学表达式，例如 2 * (3 + 4)；适用场景：用户提出可解析的数学表达式时；参数：expression:string；示例：2 * (3 + 4), 18 / 3 + 2\n- knowledge: 解释 agent、ReAct、tool、memory 等基础概念；适用场景：用户询问 agent 原理、核心概念或架构术语时；参数：question:string；示例：什么是 ReAct, agent 为什么需要 memory\n- reflect: 总结如何创建自己的 agent；适用场景：用户询问如何设计、搭建或扩展自己的 agent 时；参数：goal:string；示例：我应该如何创建自己的 agent, 怎么搭建一个问答 agent\n- tooling: 解释怎样为 agent 设计好用的工具；适用场景：用户追问工具设计、接口约束或能力边界时；参数：topic:string；示例：agent 的工具怎么设计, tool 接口应该怎么定义\n基于当前输入，planner 推荐优先考虑的工具: 无明显匹配工具。",
+      "summary": "状态=completed_directly，未调用工具"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "先解释什么是 react agent，再告诉我如何创建自己的 agent",
+      "assistant_output": "我按计划完成了多个步骤，结果如下：\n1. knowledge: ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。\n2. reflect: 设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。\n这些结果共同组成了本次任务的最终回答。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "我应该如何创建自己的 agent",
+      "assistant_output": "设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "agent 的工具怎么设计",
+      "assistant_output": "设计工具时要先定义输入、输出、失败语义和适用场景。一个好工具应该单一职责、结果稳定、异常可解释，这样 planner 才能可靠决定何时调用它。",
+      "summary": "状态=completed_with_tool，工具=tooling"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "abc + 1 等于多少",
+      "assistant_output": "这次工具调用失败了。\n- 失败工具: calculator\n- 错误信息: ValueError: calculator 需要至少两个数字，才能体现一次有效计算\n建议你检查输入格式，或给 planner 增加更严格的参数提取逻辑。",
+      "summary": "状态=tool_error，工具=calculator"
+    },
+    {
+      "user_input": "2 * (3 + 4) 等于多少",
+      "assistant_output": "14",
+      "summary": "状态=completed_with_tool，工具=calculator"
+    },
+    {
+      "user_input": "介绍一下这个示例",
+      "assistant_output": "这是一个教学型 ReAct agent。它的基本循环是感知输入 -> 形成 thought -> 选择 action -> 执行工具 -> 读取 observation -> 输出 final answer。\n当前可用工具:\n- calculator: 计算数学表达式，例如 2 * (3 + 4)；适用场景：用户提出可解析的数学表达式时；参数：expression:string；示例：2 * (3 + 4), 18 / 3 + 2\n- knowledge: 解释 agent、ReAct、tool、memory 等基础概念；适用场景：用户询问 agent 原理、核心概念或架构术语时；参数：question:string；示例：什么是 ReAct, agent 为什么需要 memory\n- reflect: 总结如何创建自己的 agent；适用场景：用户询问如何设计、搭建或扩展自己的 agent 时；参数：goal:string；示例：我应该如何创建自己的 agent, 怎么搭建一个问答 agent\n- tooling: 解释怎样为 agent 设计好用的工具；适用场景：用户追问工具设计、接口约束或能力边界时；参数：topic:string；示例：agent 的工具怎么设计, tool 接口应该怎么定义\n基于当前输入，planner 推荐优先考虑的工具: 无明显匹配工具。",
+      "summary": "状态=completed_directly，未调用工具"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "先解释什么是 react agent，再告诉我如何创建自己的 agent",
+      "assistant_output": "我按计划完成了多个步骤，结果如下：\n1. knowledge: ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。\n2. reflect: 设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。\n这些结果共同组成了本次任务的最终回答。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "我应该如何创建自己的 agent",
+      "assistant_output": "设计自定义 agent 时，先定义目标、可用工具、状态结构、停止条件，再决定每一步如何从 observation 选择 action。",
+      "summary": "状态=completed_with_tool，工具=reflect"
+    },
+    {
+      "user_input": "什么是 react agent",
+      "assistant_output": "ReAct = Reason + Act。agent 会先形成思路，再决定是否调用工具，拿到观察结果后继续推理，直到能给出最终答案。",
+      "summary": "状态=completed_with_tool，工具=knowledge"
+    },
+    {
+      "user_input": "agent 的工具怎么设计",
+      "assistant_output": "设计工具时要先定义输入、输出、失败语义和适用场景。一个好工具应该单一职责、结果稳定、异常可解释，这样 planner 才能可靠决定何时调用它。",
+      "summary": "状态=completed_with_tool，工具=tooling"
+    }
+  ],
+  "summary_lines": [
+    "状态=tool_error，工具=calculator",
+    "状态=completed_with_tool，工具=calculator",
+    "状态=completed_directly，未调用工具",
+    "状态=completed_with_tool，工具=knowledge",
+    "状态=completed_with_tool，工具=reflect",
+    "状态=completed_with_tool，工具=reflect",
+    "状态=completed_with_tool，工具=knowledge",
+    "状态=completed_with_tool，工具=tooling"
+  ],
+  "max_recent_turns": 4,
+  "summary_max_items": 8
+}
